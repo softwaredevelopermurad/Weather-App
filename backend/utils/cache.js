@@ -10,7 +10,7 @@
 //  Kim istifadə edir: controllers/weatherController.js
 // ============================================================
 
-const WeatherCache = require('../models/WeatherCache');
+const WeatherCache = require("../models/WeatherCache");
 
 /**
  * Əvvəlcə cache-ə baxır. Varsa və vaxtı keçməyibsə onu qaytarır,
@@ -28,7 +28,10 @@ async function getOrSet(key, ttlSeconds, fetcher) {
   try {
     // Bu açarla VƏ vaxtı hələ keçməmiş ($gt = "-dan böyük", yəni expiresAt > indi) sənədi axtarırıq.
     // .lean() — Mongoose obyekti yox, sadə JS obyekti qaytarır (daha sürətlidir).
-    const cached = await WeatherCache.findOne({ key, expiresAt: { $gt: new Date() } }).lean();
+    const cached = await WeatherCache.findOne({
+      key,
+      expiresAt: { $gt: new Date() },
+    }).lean();
     // Tapıldısa — dərhal qaytarırıq, API-yə sorğu getmir
     if (cached) return { data: cached.data, fromCache: true };
   } catch (err) {
@@ -47,7 +50,7 @@ async function getOrSet(key, ttlSeconds, fetcher) {
       { key },
       // expiresAt = indi + ttlSeconds (millisaniyəyə çevirmək üçün × 1000)
       { $set: { data, expiresAt: new Date(Date.now() + ttlSeconds * 1000) } },
-      { upsert: true }
+      { upsert: true },
     );
   } catch (err) {
     // Yazmaq alınmasa da cavab istifadəçiyə gedir, sadəcə növbəti dəfə yenə API-yə sorğu gedəcək

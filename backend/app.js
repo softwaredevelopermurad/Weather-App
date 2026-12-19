@@ -18,21 +18,21 @@
 // ============================================================
 
 // express — Node.js üçün veb server kitabxanası
-const express = require('express');
+const express = require("express");
 // cors   — başqa ünvanda işləyən frontend-in (məs. localhost:5173) bu API-yə müraciət etməsinə icazə verir
-const cors = require('cors');
+const cors = require("cors");
 // helmet — cavablara təhlükəsizlik başlıqları (security headers) əlavə edir
-const helmet = require('helmet');
+const helmet = require("helmet");
 // morgan — hər sorğunu konsola yazır: "GET /api/weather?city=Baku 200 45 ms"
-const morgan = require('morgan');
+const morgan = require("morgan");
 
 // config/index.js — config.env bu anda oxunur
-const config = require('./config');
-const { connectDB, disconnectDB } = require('./config/db');
+const config = require("./config");
+const { connectDB, disconnectDB } = require("./config/db");
 // routers/index.js — bütün route-lar
-const routes = require('./routers');
-const { apiLimiter } = require('./middleware/rateLimiter');
-const { notFound, errorHandler } = require('./middleware/errorHandler');
+const routes = require("./routers");
+const { apiLimiter } = require("./middleware/rateLimiter");
+const { notFound, errorHandler } = require("./middleware/errorHandler");
 
 // Express tətbiqini yaradırıq
 const app = express();
@@ -40,7 +40,7 @@ const app = express();
 // Render, Railway kimi hostinqlərdə real IP-ni görmək üçün (rate limit düzgün işləsin)
 // (Belə hostinqlərdə sorğu əvvəl proxy-dən keçir; bu ayar olmasa, bütün istifadəçilər
 //  proxy-nin eyni IP-si ilə görünər və limit hamıya birlikdə tətbiq olunar.)
-if (config.env === 'production') app.set('trust proxy', 1);
+if (config.env === "production") app.set("trust proxy", 1);
 
 // ---------- Middleware-lər ----------
 // app.use(...) — hər sorğu üçün işləyən funksiyanı qoşur. Sıra vacibdir: yuxarıdan aşağı işləyir.
@@ -54,39 +54,43 @@ app.use(
     origin(origin, callback) {
       // Postman / curl kimi origin-siz sorğulara icazə veririk
       // Həmçinin CLIENT_URL-də "*" yazılıbsa və ya bu ünvan siyahıdadırsa — icazə var
-      if (!origin || config.clientUrls.includes('*') || config.clientUrls.includes(origin)) {
+      if (
+        !origin ||
+        config.clientUrls.includes("*") ||
+        config.clientUrls.includes(origin)
+      ) {
         return callback(null, true);
       }
       // Siyahıda deyil — brauzer sorğunu bloklayacaq (konsolda CORS xətası görünəcək)
       return callback(null, false);
     },
-  })
+  }),
 );
 // JSON body-ni oxuyur (POST/PUT sorğuları üçün req.body). 10 KB-dan böyük body qəbul edilmir.
-app.use(express.json({ limit: '10kb' }));
+app.use(express.json({ limit: "10kb" }));
 // Sorğu logları yalnız development rejimində
-if (config.env === 'development') app.use(morgan('dev'));
+if (config.env === "development") app.use(morgan("dev"));
 
 // ---------- Route-lar ----------
 // Ana səhifə: http://localhost:5000 açanda serverin işlədiyini və endpoint-ləri göstərir
-app.get('/', (req, res) => {
+app.get("/", (req, res) => {
   res.json({
     success: true,
-    message: 'Weather API işləyir 🌤️',
+    message: "Weather API işləyir 🌤️",
     endpoints: {
-      health: 'GET /api/health',
-      weather: 'GET /api/weather?city=Baku',
-      current: 'GET /api/weather/current?city=Baku',
-      forecast: 'GET /api/weather/forecast?city=Baku',
-      search: 'GET /api/weather/search?q=Bak',
-      recent: 'GET /api/history/recent',
-      popular: 'GET /api/history/popular',
+      health: "GET /api/health",
+      weather: "GET /api/weather?city=Baku",
+      current: "GET /api/weather/current?city=Baku",
+      forecast: "GET /api/weather/forecast?city=Baku",
+      search: "GET /api/weather/search?q=Bak",
+      recent: "GET /api/history/recent",
+      popular: "GET /api/history/popular",
     },
   });
 });
 
 // Bütün /api/... sorğuları əvvəl rate limiter-dən, sonra router-dən keçir
-app.use('/api', apiLimiter, routes);
+app.use("/api", apiLimiter, routes);
 
 // ---------- Xətalar ----------
 // Bu ikisi MÜTLƏQ route-lardan sonra olmalıdır:
@@ -103,7 +107,9 @@ async function start() {
 
   // 3) Serveri portda dinləməyə başlayırıq
   const server = app.listen(config.port, () => {
-    console.log(`🚀 Server işləyir: http://localhost:${config.port} (${config.env})`);
+    console.log(
+      `🚀 Server işləyir: http://localhost:${config.port} (${config.env})`,
+    );
   });
 
   // Serveri səliqəli dayandırmaq (graceful shutdown):
@@ -117,8 +123,8 @@ async function start() {
   };
 
   // SIGINT — terminalda Ctrl+C basanda; SIGTERM — hostinq serveri dayandıranda
-  process.on('SIGINT', () => shutdown('SIGINT'));
-  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on("SIGINT", () => shutdown("SIGINT"));
+  process.on("SIGTERM", () => shutdown("SIGTERM"));
 }
 
 // "node app.js" ilə işə salınanda server başlayır; require() edildikdə isə yalnız app export olunur (testlər üçün)

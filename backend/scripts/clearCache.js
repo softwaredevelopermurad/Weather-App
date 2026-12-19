@@ -13,10 +13,10 @@
  * İstifadə:  npm run clear-cache
  *            npm run clear-cache -- --history     (tarixçəni də silir)
  */
-const config = require('../config');
-const { connectDB, disconnectDB } = require('../config/db');
-const WeatherCache = require('../models/WeatherCache');
-const SearchHistory = require('../models/SearchHistory');
+const config = require("../config");
+const { connectDB, disconnectDB } = require("../config/db");
+const WeatherCache = require("../models/WeatherCache");
+const SearchHistory = require("../models/SearchHistory");
 
 async function main() {
   // MONGO_URI və API açarı yazılıbmı?
@@ -29,7 +29,7 @@ async function main() {
   console.log(`🧹 Cache: ${cache.deletedCount} sənəd silindi`);
 
   // Terminalda --history yazılıbsa, tarixçəni də silirik
-  if (process.argv.includes('--history')) {
+  if (process.argv.includes("--history")) {
     const history = await SearchHistory.deleteMany({});
     console.log(`🧹 Tarixçə: ${history.deletedCount} sənəd silindi`);
   }

@@ -21,7 +21,7 @@ const {
   WIND_DIRECTIONS,
   FORECAST_DAYS,
   HOURLY_ITEMS,
-} = require('../config/constants');
+} = require("../config/constants");
 
 /*
  * OpenWeatherMap-in xam cavabını frontend üçün sadə və səliqəli formata salır.
@@ -34,7 +34,9 @@ const {
 // Dəyər yoxdursa (null / undefined) və ya rəqəm deyilsə — null qaytarır.
 // 10 ** digits — 10-un "digits" qüvvəti (digits = 1 olanda 10).
 const round = (n, digits = 1) =>
-  n == null || Number.isNaN(Number(n)) ? null : Math.round(n * 10 ** digits) / 10 ** digits;
+  n == null || Number.isNaN(Number(n))
+    ? null
+    : Math.round(n * 10 ** digits) / 10 ** digits;
 
 // Massivdəki rəqəmləri toplayır: sum([1, 2, 3]) → 6
 const sum = (arr) => arr.reduce((acc, n) => acc + n, 0);
@@ -46,14 +48,16 @@ const sum = (arr) => arr.reduce((acc, n) => acc + n, 0);
 // yerləşdiyindən asılı olmayaraq, həmişə şəhərin öz saatını alırıq.
 const shiftToLocal = (unix, tz) => new Date((unix + tz) * 1000);
 // toISOString() → "2026-12-18T14:00:00.000Z". slice ilə lazım olan hissəni kəsirik:
-const localDate = (unix, tz) => shiftToLocal(unix, tz).toISOString().slice(0, 10); // "2026-12-18"
-const localTime = (unix, tz) => shiftToLocal(unix, tz).toISOString().slice(11, 16); // "14:00"
+const localDate = (unix, tz) =>
+  shiftToLocal(unix, tz).toISOString().slice(0, 10); // "2026-12-18"
+const localTime = (unix, tz) =>
+  shiftToLocal(unix, tz).toISOString().slice(11, 16); // "14:00"
 // Yalnız saat (0–23), məs. 14
 const localHour = (unix, tz) => shiftToLocal(unix, tz).getUTCHours();
 
 // Mətnin birinci hərfini böyük edir: "açıq səma" → "Açıq səma"
 function capitalize(text, lang) {
-  if (!text) return '';
+  if (!text) return "";
   // toLocaleUpperCase('az') "i" hərfini düzgün "İ" edir
   // (adi toUpperCase() "i"-ni "I" edərdi, Azərbaycan dilində bu səhvdir)
   return text.charAt(0).toLocaleUpperCase(lang) + text.slice(1);
@@ -86,7 +90,8 @@ function dayName(dateStr, lang) {
 function formatCondition(weather = {}, lang, { forceDay = false } = {}) {
   // Günlük proqnozda həmişə gündüz ikonu göstəririk (01n -> 01d)
   // /n$/ — sondakı "n" hərfi (n = night/gecə, d = day/gündüz)
-  const icon = forceDay && weather.icon ? weather.icon.replace(/n$/, 'd') : weather.icon;
+  const icon =
+    forceDay && weather.icon ? weather.icon.replace(/n$/, "d") : weather.icon;
   return {
     // ?? null — dəyər yoxdursa null yaz (undefined əvəzinə, JSON-da daha aydın görünür)
     id: weather.id ?? null,
@@ -150,7 +155,8 @@ function formatCurrent(raw, { units, lang }) {
       humidity: main.humidity ?? null, // %
       pressure: main.pressure ?? null, // hPa
       // API görünmə məsafəsini metrlə verir, kilometrə çeviririk (10000 m → 10 km)
-      visibilityKm: raw.visibility != null ? round(raw.visibility / 1000) : null,
+      visibilityKm:
+        raw.visibility != null ? round(raw.visibility / 1000) : null,
       clouds: raw.clouds?.all ?? null, // %
       wind: {
         speed: round(wind.speed), // m/s (imperial-da mph)
@@ -160,14 +166,14 @@ function formatCurrent(raw, { units, lang }) {
       },
       // Son 1 saatdakı yağıntı. Yağış/qar yoxdursa API bu sahəni ümumiyyətlə göndərmir → 0 yazırıq.
       precipitation: {
-        rain1h: raw.rain?.['1h'] ?? 0, // mm
-        snow1h: raw.snow?.['1h'] ?? 0, // mm
+        rain1h: raw.rain?.["1h"] ?? 0, // mm
+        snow1h: raw.snow?.["1h"] ?? 0, // mm
       },
       // Gün çıxma və batma — şəhərin yerli saatı ilə
       sunrise: raw.sys?.sunrise ? localTime(raw.sys.sunrise, tz) : null,
       sunset: raw.sys?.sunset ? localTime(raw.sys.sunset, tz) : null,
       // İkon "d" ilə bitirsə gündüzdür, "n" ilə bitirsə gecədir (frontend fonu dəyişə bilər)
-      isDay: weather.icon ? weather.icon.endsWith('d') : true,
+      isDay: weather.icon ? weather.icon.endsWith("d") : true,
     },
     // Vahid işarələri: { temperature: '°C', windSpeed: 'm/s' }
     units: UNIT_LABELS[units],
@@ -182,11 +188,16 @@ function summarizeDay(date, items, { tz, lang, today }) {
   // Günün "əsas" havası kimi saat 12:00-a ən yaxın nöqtəni götürürük
   // reduce — nöqtələri bir-bir müqayisə edib 12-yə ən yaxın olanı saxlayır
   const midday = items.reduce((best, item) =>
-    Math.abs(localHour(item.dt, tz) - 12) < Math.abs(localHour(best.dt, tz) - 12) ? item : best
+    Math.abs(localHour(item.dt, tz) - 12) <
+    Math.abs(localHour(best.dt, tz) - 12)
+      ? item
+      : best,
   );
 
   // Gün ərzindəki ümumi yağıntı: hər nöqtənin 3 saatlıq yağış + qar miqdarını toplayırıq
-  const precipitation = sum(items.map((i) => (i.rain?.['3h'] ?? 0) + (i.snow?.['3h'] ?? 0)));
+  const precipitation = sum(
+    items.map((i) => (i.rain?.["3h"] ?? 0) + (i.snow?.["3h"] ?? 0)),
+  );
 
   return {
     date,
@@ -251,7 +262,9 @@ function formatForecast(raw, { units, lang }) {
     .map(([date, items]) => summarizeDay(date, items, { tz, lang, today }));
 
   // İlk 8 nöqtə = növbəti 24 saat
-  const hourly = list.slice(0, HOURLY_ITEMS).map((item) => formatHourly(item, tz, lang));
+  const hourly = list
+    .slice(0, HOURLY_ITEMS)
+    .map((item) => formatHourly(item, tz, lang));
 
   return {
     location: {

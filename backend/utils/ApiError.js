@@ -22,10 +22,10 @@ class ApiError extends Error {
   // message    — istifadəçiyə göstəriləcək mətn
   // code       — frontend-in yoxlaya biləcəyi sabit kod (default: 'ERROR')
   // details    — əlavə məlumat (məs. hansı sahələr səhvdir), istəyə bağlıdır
-  constructor(statusCode, message, code = 'ERROR', details) {
+  constructor(statusCode, message, code = "ERROR", details) {
     // super(message) — valideyn sinfin (Error) konstruktorunu çağırır, this.message yaranır
     super(message);
-    this.name = 'ApiError';
+    this.name = "ApiError";
     this.statusCode = statusCode;
     this.code = code;
     this.details = details;
@@ -36,11 +36,11 @@ class ApiError extends Error {
   // static — obyekt yaratmadan sinfin üzərindən çağırılır: ApiError.badRequest(...)
   // Tez-tez lazım olan 400 xətası üçün qısa yol.
   static badRequest(message, details) {
-    return new ApiError(400, message, 'VALIDATION_ERROR', details);
+    return new ApiError(400, message, "VALIDATION_ERROR", details);
   }
 
   // 404 xətası üçün qısa yol. code verilməsə 'NOT_FOUND' olur.
-  static notFound(message, code = 'NOT_FOUND') {
+  static notFound(message, code = "NOT_FOUND") {
     return new ApiError(404, message, code);
   }
 }
