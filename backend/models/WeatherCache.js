@@ -12,7 +12,7 @@
 //    - scripts/clearCache.js → təmizləyir
 // ============================================================
 
-const { Schema, model } = require('mongoose');
+const { Schema, model } = require("mongoose");
 
 /**
  * Weather API cavablarının cache-i.
@@ -31,7 +31,7 @@ const weatherCacheSchema = new Schema(
     expiresAt: { type: Date, required: true },
   },
   // createdAt / updatedAt avtomatik əlavə olunur, "__v" sahəsi yoxdur
-  { timestamps: true, versionKey: false }
+  { timestamps: true, versionKey: false },
 );
 
 // TTL (Time To Live) index — MongoDB-nin xüsusi funksiyası.
@@ -41,4 +41,4 @@ const weatherCacheSchema = new Schema(
 weatherCacheSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
 // Model: kolleksiya adı avtomatik "weathercaches" olur.
-module.exports = model('WeatherCache', weatherCacheSchema);
+module.exports = model("WeatherCache", weatherCacheSchema);

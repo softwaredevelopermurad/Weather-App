@@ -14,12 +14,16 @@
 //    validators.js (parametr yoxlanır) → bu controller → cache.js → weatherApi.js → formatters.js → cavab
 // ============================================================
 
-const config = require('../config');
-const weatherApi = require('../utils/weatherApi');
-const ApiError = require('../utils/ApiError');
-const SearchHistory = require('../models/SearchHistory');
-const { getOrSet, weatherKey, geoKey } = require('../utils/cache');
-const { formatGeoLocation, formatCurrent, formatForecast } = require('../utils/formatters');
+const config = require("../config");
+const weatherApi = require("../utils/weatherApi");
+const ApiError = require("../utils/ApiError");
+const SearchHistory = require("../models/SearchHistory");
+const { getOrSet, weatherKey, geoKey } = require("../utils/cache");
+const {
+  formatGeoLocation,
+  formatCurrent,
+  formatForecast,
+} = require("../utils/formatters");
 
 /*
  * Qeyd: Express 5 async funksiyalardakı xətaları özü tutub errorHandler-ə ötürür,
@@ -31,8 +35,10 @@ const { formatGeoLocation, formatCurrent, formatForecast } = require('../utils/f
 // Şəhər adına görə axtarış edir (əvvəl cache-ə baxır, yoxdursa Geocoding API-yə gedir).
 // Nəticə: { results: [...şəhərlər], fromCache: true/false }
 async function findCities(city, limit) {
-  const { data, fromCache } = await getOrSet(geoKey(city, limit), config.cache.geoTtlSeconds, () =>
-    weatherApi.geocodeCity(city, limit)
+  const { data, fromCache } = await getOrSet(
+    geoKey(city, limit),
+    config.cache.geoTtlSeconds,
+    () => weatherApi.geocodeCity(city, limit),
   );
   // Ehtiyat üçün: data massiv deyilsə, boş massiv qaytarırıq
   return { results: Array.isArray(data) ? data : [], fromCache };
@@ -48,7 +54,7 @@ async function resolveLocation({ city, lat, lon, lang }) {
   const { results } = await findCities(city, 1);
   if (!results.length) {
     // Tapılmadı → 404. throw edəndə Express 5 xətanı özü errorHandler-ə ötürür.
-    throw ApiError.notFound(`"${city}" adlı şəhər tapılmadı`, 'CITY_NOT_FOUND');
+    throw ApiError.notFound(`"${city}" adlı şəhər tapılmadı`, "CITY_NOT_FOUND");
   }
 
   const geo = formatGeoLocation(results[0], lang);
@@ -75,15 +81,19 @@ function buildLocation(apiLocation, geo) {
 
 // Hazırkı havanı gətirir (cache ilə). Nəticə: { data: API cavabı, fromCache }
 function fetchCurrent({ lat, lon, units, lang }) {
-  return getOrSet(weatherKey('current', { lat, lon }, units, lang), config.cache.weatherTtlSeconds, () =>
-    weatherApi.getCurrentWeather({ lat, lon, units, lang })
+  return getOrSet(
+    weatherKey("current", { lat, lon }, units, lang),
+    config.cache.weatherTtlSeconds,
+    () => weatherApi.getCurrentWeather({ lat, lon, units, lang }),
   );
 }
 
 // Proqnozu gətirir (cache ilə). Nəticə: { data: API cavabı, fromCache }
 function fetchForecast({ lat, lon, units, lang }) {
-  return getOrSet(weatherKey('forecast', { lat, lon }, units, lang), config.cache.weatherTtlSeconds, () =>
-    weatherApi.getForecast({ lat, lon, units, lang })
+  return getOrSet(
+    weatherKey("forecast", { lat, lon }, units, lang),
+    config.cache.weatherTtlSeconds,
+    () => weatherApi.getForecast({ lat, lon, units, lang }),
   );
 }
 
@@ -93,7 +103,7 @@ function saveToHistory(location) {
   // Adı olmayan yer (məs. okean ortasındakı koordinat) tarixçəyə yazılmır
   if (!location?.name) return;
   SearchHistory.recordSearch(location).catch((err) =>
-    console.warn(`⚠️  Tarixçəyə yazılmadı: ${err.message}`)
+    console.warn(`⚠️  Tarixçəyə yazılmadı: ${err.message}`),
   );
 }
 

@@ -14,7 +14,7 @@
 
 // Schema — sənədin quruluşunu (hansı sahələr, hansı tipdə) təsvir edir.
 // model  — həmin sxemdən bazada işləyən model (Model.find(), Model.create()...) düzəldir.
-const { Schema, model } = require('mongoose');
+const { Schema, model } = require("mongoose");
 
 /**
  * Axtarılan şəhərlər.
@@ -45,7 +45,7 @@ const searchHistorySchema = new Schema(
   },
   // timestamps: true    → Mongoose avtomatik createdAt və updatedAt sahələri əlavə edir
   // versionKey: false   → hər sənədə əlavə olunan "__v" sahəsini söndürür
-  { timestamps: true, versionKey: false }
+  { timestamps: true, versionKey: false },
 );
 
 // Index-lər — axtarış və sıralamanı sürətləndirir.
@@ -76,7 +76,15 @@ searchHistorySchema.statics.recordSearch = function recordSearch(location) {
     { cityKey: this.buildKey(lat, lon) },
     {
       // 2) $set — bu sahələri yeni dəyərlə yaz (ad dəyişibsə yenilənsin)
-      $set: { name, originalName, country, state, lat, lon, lastSearchedAt: new Date() },
+      $set: {
+        name,
+        originalName,
+        country,
+        state,
+        lat,
+        lon,
+        lastSearchedAt: new Date(),
+      },
       // $inc — searchCount-u 1 artır
       $inc: { searchCount: 1 },
     },
@@ -84,10 +92,10 @@ searchHistorySchema.statics.recordSearch = function recordSearch(location) {
     //   upsert: true              → tapılmasa, yeni sənəd yarat
     //   returnDocument: 'after'   → yenilənmiş (sonrakı) sənədi qaytar
     //   runValidators: true       → sxemdəki yoxlamalar (required, min, max) yeniləmədə də işləsin
-    { upsert: true, returnDocument: 'after', runValidators: true }
+    { upsert: true, returnDocument: "after", runValidators: true },
   );
 };
 
 // Modeli yaradıb export edirik. 'SearchHistory' adından Mongoose kolleksiya adını
 // avtomatik düzəldir: "searchhistories".
-module.exports = model('SearchHistory', searchHistorySchema);
+module.exports = model("SearchHistory", searchHistorySchema);

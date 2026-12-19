@@ -11,9 +11,9 @@
 // ============================================================
 
 // express-rate-limit paketi — limit məntiqini hazır verir
-const { rateLimit } = require('express-rate-limit');
-const config = require('../config');
-const ApiError = require('../utils/ApiError');
+const { rateLimit } = require("express-rate-limit");
+const config = require("../config");
+const ApiError = require("../utils/ApiError");
 
 /**
  * Bir IP-dən 15 dəqiqədə maksimum RATE_LIMIT_MAX sorğu (default 100).
@@ -26,13 +26,19 @@ const apiLimiter = rateLimit({
   limit: config.rateLimit.max,
   // Cavaba standart "RateLimit" başlıqlarını əlavə edir
   // (frontend neçə sorğunun qaldığını və limitin nə vaxt sıfırlanacağını görə bilər)
-  standardHeaders: 'draft-8',
+  standardHeaders: "draft-8",
   // Köhnə "X-RateLimit-*" başlıqlarını söndürür
   legacyHeaders: false,
   // Limit dolanda nə olsun: 429 xətasını errorHandler-ə göndəririk ki,
   // cavab digər xətalarla eyni formatda olsun.
   handler: (req, res, next) => {
-    next(new ApiError(429, 'Çox sayda sorğu göndərildi. Bir az sonra yenidən cəhd edin.', 'TOO_MANY_REQUESTS'));
+    next(
+      new ApiError(
+        429,
+        "Çox sayda sorğu göndərildi. Bir az sonra yenidən cəhd edin.",
+        "TOO_MANY_REQUESTS",
+      ),
+    );
   },
 });
 

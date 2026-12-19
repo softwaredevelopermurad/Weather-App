@@ -11,12 +11,13 @@
 //  Tarixçəyə yazma isə weatherController.js-dədir (saveToHistory).
 // ============================================================
 
-const SearchHistory = require('../models/SearchHistory');
-const ApiError = require('../utils/ApiError');
+const SearchHistory = require("../models/SearchHistory");
+const ApiError = require("../utils/ApiError");
 
 // Cavabda göstəriləcək sahələr (boşluqla ayrılır). _id avtomatik daxildir.
 // cityKey, createdAt, updatedAt kimi daxili sahələr frontend-ə göndərilmir.
-const PUBLIC_FIELDS = 'name originalName country state lat lon searchCount lastSearchedAt';
+const PUBLIC_FIELDS =
+  "name originalName country state lat lon searchCount lastSearchedAt";
 
 /** GET /api/history/recent?limit=10 — son axtarılan şəhərlər */
 async function getRecentSearches(req, res) {
@@ -46,9 +47,11 @@ async function getPopularCities(req, res) {
 // :id-nin formatını validateObjectId (validators.js) artıq yoxlayıb.
 async function deleteSearch(req, res) {
   // findByIdAndDelete — ID ilə tapıb silir və silinən sənədi qaytarır
-  const deleted = await SearchHistory.findByIdAndDelete(req.params.id).select(PUBLIC_FIELDS).lean();
+  const deleted = await SearchHistory.findByIdAndDelete(req.params.id)
+    .select(PUBLIC_FIELDS)
+    .lean();
   // null qayıdıbsa — belə ID-li sənəd yox idi → 404
-  if (!deleted) throw ApiError.notFound('Bu ID ilə axtarış tapılmadı');
+  if (!deleted) throw ApiError.notFound("Bu ID ilə axtarış tapılmadı");
 
   res.json({ success: true, data: deleted });
 }
@@ -61,4 +64,9 @@ async function clearHistory(req, res) {
   res.json({ success: true, data: { deletedCount } });
 }
 
-module.exports = { getRecentSearches, getPopularCities, deleteSearch, clearHistory };
+module.exports = {
+  getRecentSearches,
+  getPopularCities,
+  deleteSearch,
+  clearHistory,
+};

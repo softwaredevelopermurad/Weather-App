@@ -16,17 +16,20 @@
 
 // path — Node.js-in daxili modulu, fayl yollarını düzgün birləşdirmək üçündür
 // (Windows-da "\", Linux/Mac-da "/" fərqini özü həll edir).
-const path = require('path');
+const path = require("path");
 
 // Gizli açarlar bu fayldadır: backend/config/config.env
 // dotenv paketi faylı sətir-sətir oxuyur və hər "AD=dəyər" cütünü process.env.AD kimi yazır.
 // __dirname — bu faylın olduğu qovluqdur (backend/config), ona görə serveri hansı
 //             qovluqdan işə salsanız da, fayl həmişə düzgün tapılır.
 // quiet: true — dotenv-in konsola yazdığı əlavə məlumat mesajlarını söndürür.
-require('dotenv').config({ path: path.join(__dirname, 'config.env'), quiet: true });
+require("dotenv").config({
+  path: path.join(__dirname, "config.env"),
+  quiet: true,
+});
 
 // İcazə verilən vahid və dillərin siyahısı (aşağıda validateConfig-də yoxlamaq üçün).
-const { SUPPORTED_UNITS, SUPPORTED_LANGS } = require('./constants');
+const { SUPPORTED_UNITS, SUPPORTED_LANGS } = require("./constants");
 
 // Vergüllə yazılmış mətni massivə çevirir.
 // Məsələn: "http://a.com, http://b.com" → ['http://a.com', 'http://b.com']
@@ -34,8 +37,8 @@ const { SUPPORTED_UNITS, SUPPORTED_LANGS } = require('./constants');
 //   .map(item.trim())   → hər hissənin əvvəl/sonundakı boşluqları silir
 //   .filter(Boolean)    → boş qalan elementləri atır
 const toList = (value) =>
-  String(value || '')
-    .split(',')
+  String(value || "")
+    .split(",")
     .map((item) => item.trim())
     .filter(Boolean);
 
@@ -44,7 +47,7 @@ const toList = (value) =>
 // Number(...) — .env-dəki bütün dəyərlər mətn (string) olur, rəqəm lazım olanda çeviririk.
 const config = {
   // İş rejimi: "development" (inkişaf) və ya "production" (real server)
-  env: process.env.NODE_ENV || 'development',
+  env: process.env.NODE_ENV || "development",
   // Serverin dinlədiyi port → http://localhost:5000
   port: Number(process.env.PORT) || 5000,
   // MongoDB bağlantı ünvanı (default yoxdur — mütləq yazılmalıdır)
@@ -52,18 +55,19 @@ const config = {
 
   // Frontend ünvanları (vergüllə bir neçəsini yazmaq olar). "*" hamısına icazə verir.
   // app.js-də CORS üçün istifadə olunur: yalnız bu ünvanlardan brauzer API-yə müraciət edə bilər.
-  clientUrls: toList(process.env.CLIENT_URL || 'http://localhost:5173'),
+  clientUrls: toList(process.env.CLIENT_URL || "http://localhost:5173"),
 
   // OpenWeatherMap ayarları
   weather: {
     // API açarı (default yoxdur — mütləq yazılmalıdır)
     apiKey: process.env.OPENWEATHER_API_KEY,
     // API-nin əsas ünvanı
-    baseUrl: process.env.OPENWEATHER_BASE_URL || 'https://api.openweathermap.org',
+    baseUrl:
+      process.env.OPENWEATHER_BASE_URL || "https://api.openweathermap.org",
     // Sorğuda ?units= yazılmasa, bu vahid istifadə olunur
-    defaultUnits: process.env.DEFAULT_UNITS || 'metric',
+    defaultUnits: process.env.DEFAULT_UNITS || "metric",
     // Sorğuda ?lang= yazılmasa, bu dil istifadə olunur
-    defaultLang: process.env.DEFAULT_LANG || 'az',
+    defaultLang: process.env.DEFAULT_LANG || "az",
     // API bu müddətdə (millisaniyə) cavab verməsə, sorğu dayandırılır (8000 ms = 8 saniyə)
     timeoutMs: Number(process.env.WEATHER_API_TIMEOUT_MS) || 8000,
   },
@@ -99,24 +103,28 @@ const config = {
 function validateConfig({ requireDb = true } = {}) {
   // Yazılmamış dəyişənlərin adlarını burada toplayırıq
   const missing = [];
-  if (requireDb && !config.mongoUri) missing.push('MONGO_URI');
-  if (!config.weather.apiKey) missing.push('OPENWEATHER_API_KEY');
+  if (requireDb && !config.mongoUri) missing.push("MONGO_URI");
+  if (!config.weather.apiKey) missing.push("OPENWEATHER_API_KEY");
 
   // Ən azı biri çatışmırsa — xəta atırıq (app.js onu tutub konsola yazır və server dayanır)
   if (missing.length) {
     throw new Error(
-      `config/config.env faylında bu dəyişənlər yoxdur: ${missing.join(', ')}. ` +
-        'Faylı yoxlayın (nümunə README.md-dədir).'
+      `config/config.env faylında bu dəyişənlər yoxdur: ${missing.join(", ")}. ` +
+        "Faylı yoxlayın (nümunə README.md-dədir).",
     );
   }
 
   // DEFAULT_UNITS icazə verilən siyahıda deyilsə (məs. "celsius" yazılıbsa) — xəta
   if (!SUPPORTED_UNITS.includes(config.weather.defaultUnits)) {
-    throw new Error(`DEFAULT_UNITS yanlışdır. Mümkün dəyərlər: ${SUPPORTED_UNITS.join(', ')}`);
+    throw new Error(
+      `DEFAULT_UNITS yanlışdır. Mümkün dəyərlər: ${SUPPORTED_UNITS.join(", ")}`,
+    );
   }
   // DEFAULT_LANG icazə verilən siyahıda deyilsə — xəta
   if (!SUPPORTED_LANGS.includes(config.weather.defaultLang)) {
-    throw new Error(`DEFAULT_LANG yanlışdır. Mümkün dəyərlər: ${SUPPORTED_LANGS.join(', ')}`);
+    throw new Error(
+      `DEFAULT_LANG yanlışdır. Mümkün dəyərlər: ${SUPPORTED_LANGS.join(", ")}`,
+    );
   }
 }
 
