@@ -1,0 +1,923 @@
+/* 📁 frontend/src/App.css */
+
+/* ============================================================
+   KOMPONENT STİLLƏRİ
+   ------------------------------------------------------------
+   Sinif adları BEM üsulu ilə yazılıb:
+     .blok             → .search
+     .blok__element    → .search__input
+     .blok--variant    → .loader--compact
+   Hər komponentin stilləri ayrıca bölmədədir.
+   ============================================================ */
+
+/* ============================================================
+   1. SƏMA TEMALARI
+   ------------------------------------------------------------
+   HomePage .page elementinə havaya görə sinif verir (formatters.js → getSkyTheme):
+   "sky--clear-day", "sky--rain-night" və s.
+   Hər tema 6 dəyişən təyin edir, aşağıdakı stillər yalnız bu dəyişənləri işlədir.
+     --sky-from / --sky-to → fonun yuxarı / aşağı rəngi
+     --sky-ink             → əsas mətn rəngi
+     --sky-soft            → ikinci dərəcəli mətn
+     --sky-line            → ayırıcı xətlər
+     --sky-field           → hover fonu
+   ============================================================ */
+
+/* Tünd səmalar üçün ağ mətn (default) */
+.page {
+  --sky-from: #1a5bbf;
+  --sky-to: #2c74d6;
+  --sky-ink: #ffffff;
+  --sky-soft: rgb(255 255 255 / 0.8);
+  --sky-line: rgb(255 255 255 / 0.3);
+  --sky-field: rgb(255 255 255 / 0.12);
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Açıq səma */
+.sky--clear-day {
+  --sky-from: #1a5bbf;
+  --sky-to: #2c74d6;
+}
+.sky--clear-night {
+  --sky-from: #0b1a33;
+  --sky-to: #1b3260;
+}
+
+/* Buludlu */
+.sky--clouds-day {
+  --sky-from: #4a5d73;
+  --sky-to: #63778d;
+}
+.sky--clouds-night {
+  --sky-from: #1c2633;
+  --sky-to: #2d3a4b;
+}
+
+/* Yağış / çiskin */
+.sky--rain-day {
+  --sky-from: #2d4760;
+  --sky-to: #46627c;
+}
+.sky--rain-night {
+  --sky-from: #101c2a;
+  --sky-to: #213349;
+}
+
+/* İldırım */
+.sky--storm-day {
+  --sky-from: #252a3a;
+  --sky-to: #3b4157;
+}
+.sky--storm-night {
+  --sky-from: #12141c;
+  --sky-to: #252938;
+}
+
+/* Gecə qarı və dumanı — tünd fon, ağ mətn */
+.sky--snow-night {
+  --sky-from: #24324a;
+  --sky-to: #3a4b65;
+}
+.sky--mist-night {
+  --sky-from: #2a3038;
+  --sky-to: #3d4550;
+}
+
+/* Gündüz qar və duman — açıq fon, ona görə mətn tünd olur */
+.sky--snow-day,
+.sky--mist-day {
+  --sky-ink: #10233f;
+  --sky-soft: rgb(16 35 63 / 0.72);
+  --sky-line: rgb(16 35 63 / 0.2);
+  --sky-field: rgb(16 35 63 / 0.06);
+}
+.sky--snow-day {
+  --sky-from: #d6e2ee;
+  --sky-to: #eef3f8;
+}
+.sky--mist-day {
+  --sky-from: #aeb8c3;
+  --sky-to: #c9d0d8;
+}
+
+/* ============================================================
+   2. BAŞLIQ (Header)
+   ============================================================ */
+
+.header {
+  background: var(--sky-from);
+  color: var(--sky-ink);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+}
+
+.header__brand {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+  color: inherit;
+  text-decoration: none;
+}
+
+.header__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* --- Vahid düymələri: °C | °F | K --- */
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--sky-line);
+  border-radius: 999px;
+}
+
+.segmented__button {
+  min-width: 2.5rem;
+  padding: 0.3125rem 0.625rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sky-soft);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.segmented__button:hover {
+  color: var(--sky-ink);
+}
+
+/* Seçilmiş düymə: rənglər tərsinə çevrilir */
+.segmented__button[aria-pressed="true"] {
+  background: var(--sky-ink);
+  color: var(--sky-from);
+}
+
+/* --- Dil seçimi --- */
+.lang__select {
+  appearance: none;
+  padding: 0.375rem 1.75rem 0.375rem 0.75rem;
+  border: 1px solid var(--sky-line);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  /* Aşağı ox (⌄) iki üçbucaqdan çəkilir — currentColor mətnin rəngini götürür */
+  background:
+    linear-gradient(45deg, transparent 50%, currentColor 50%) calc(100% - 15px) 55% / 5px 5px no-repeat,
+    linear-gradient(135deg, currentColor 50%, transparent 50%) calc(100% - 10px) 55% / 5px 5px no-repeat,
+    transparent;
+}
+
+/* Açılan siyahıda seçimlər ağ fonda tünd yazılsın */
+.lang__select option {
+  color: var(--ink);
+  background: #ffffff;
+}
+
+/* ============================================================
+   3. SƏMA HİSSƏSİ (axtarış + hazırkı hava)
+   ============================================================ */
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.sky {
+  background: linear-gradient(180deg, var(--sky-from), var(--sky-to));
+  color: var(--sky-ink);
+}
+
+.sky__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-block: 0.5rem 2.5rem;
+}
+
+/* Yüklənir / xəta sətri — sabit hündürlük, səhifə sürüşməsin */
+.sky__status {
+  min-height: 1.5rem;
+}
+
+/* Yeni şəhər yüklənəndə köhnə məlumat solğunlaşır */
+.sky__content {
+  transition: opacity 0.2s ease;
+}
+
+.sky__content.is-loading {
+  opacity: 0.5;
+}
+
+/* ============================================================
+   4. AXTARIŞ (SearchBar)
+   ============================================================ */
+
+.search {
+  position: relative;
+  max-width: 40rem;
+}
+
+/* Axtarış sahəsi — yalnız alt xətt, fokusda xətt parlaqlaşır */
+.search__form {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-bottom: 2px solid var(--sky-line);
+  transition: border-color 0.2s ease;
+}
+
+.search__form:focus-within {
+  border-bottom-color: var(--sky-ink);
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 0;
+  border: 0;
+  background: transparent;
+  font-size: 1.25rem;
+}
+
+/* Fokusu formun alt xətti göstərir, ona görə input-un öz çərçivəsi lazım deyil */
+.search__input:focus-visible {
+  outline: none;
+}
+
+.search__input::placeholder {
+  color: var(--sky-soft);
+}
+
+.search__submit,
+.search__locate {
+  flex-shrink: 0;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+}
+
+.search__submit {
+  font-weight: 600;
+}
+
+.search__locate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--sky-soft);
+  font-size: 0.9375rem;
+}
+
+.search__submit:hover,
+.search__locate:hover {
+  background: var(--sky-field);
+  color: var(--sky-ink);
+}
+
+/* Təkliflər paneli — səmanın üstündə ağ kağız kimi */
+.search__panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 16px 40px rgb(16 35 63 / 0.25);
+}
+
+.search__status {
+  padding: 0.875rem 1rem;
+  color: var(--muted);
+}
+
+.search__list {
+  margin: 0;
+  padding: 0.375rem 0;
+  list-style: none;
+}
+
+.search__option {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 1rem;
+  cursor: pointer;
+}
+
+.search__option.is-active {
+  background: var(--paper-deep);
+}
+
+.search__option-name {
+  font-weight: 500;
+}
+
+.search__option-meta {
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: right;
+}
+
+.search__note {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--sky-soft);
+}
+
+/* ============================================================
+   5. HAZIRKI HAVA (CurrentWeather)
+   ============================================================ */
+
+.now {
+  padding-top: 1rem;
+}
+
+.now__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+
+.now__place {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.now__region {
+  color: var(--sky-soft);
+}
+
+.now__time {
+  margin-top: 0.25rem;
+  color: var(--sky-soft);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.now__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 3rem;
+  margin-top: 1.5rem;
+}
+
+/* Səhifənin əsas elementi: nəhəng temperatur rəqəmi */
+.now__temp {
+  display: flex;
+  align-items: flex-start;
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 0.82;
+}
+
+.now__temp-value {
+  font-size: clamp(7rem, 24vw, 15rem);
+  letter-spacing: -0.07em;
+}
+
+.now__temp-unit {
+  margin-top: 0.35em;
+  margin-left: 0.2em;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 400;
+}
+
+.now__summary {
+  display: grid;
+  gap: 0.25rem;
+  padding-bottom: 0.5rem;
+}
+
+/* OpenWeatherMap ikonlarının içində boşluq var, mənfi margin ilə düzəldirik */
+.now__icon {
+  width: 96px;
+  height: 96px;
+  margin: -1.5rem 0 -1rem -1rem;
+}
+
+.now__description {
+  font-size: 1.375rem;
+  font-weight: 500;
+}
+
+.now__feels {
+  color: var(--sky-soft);
+}
+
+.now__range {
+  display: flex;
+  gap: 1rem;
+  color: var(--sky-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   6. ƏTRAFLI MƏLUMAT (WeatherDetails) — səmanın alt hissəsində
+   ============================================================ */
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 1rem 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sky-line);
+}
+
+.details__label {
+  font-size: 0.8125rem;
+  color: var(--sky-soft);
+}
+
+.details__value {
+  font-size: 1.125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.details__extra {
+  margin-left: 0.375rem;
+  font-size: 0.875rem;
+  color: var(--sky-soft);
+}
+
+/* ============================================================
+   7. AŞAĞI HİSSƏ (proqnozlar + tarixçə)
+   ============================================================ */
+
+.ground {
+  flex: 1;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Kompüterdə 2 sütun: proqnoz | tarixçə */
+.ground__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  gap: 3rem;
+  padding-block: 2.5rem 4rem;
+}
+
+.ground__main {
+  display: grid;
+  /* Sütun məzmuna görə genişlənməsin (saatlıq siyahı öz içində sürüşsün) */
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 2.75rem;
+  min-width: 0;
+}
+
+.block__title {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ============================================================
+   8. SAATLIQ PROQNOZ (HourlyForecast)
+   ============================================================ */
+
+.hours {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(4.75rem, 1fr);
+  margin: 0;
+  padding: 0 0 0.5rem;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  /* Telefonda sağa-sola sürüşür */
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.hour {
+  display: grid;
+  justify-items: center;
+  gap: 0.125rem;
+  padding: 0.875rem 0.25rem 0.25rem;
+  text-align: center;
+  scroll-snap-align: start;
+}
+
+/* Saatlar arasında nazik şaquli xətt */
+.hour + .hour {
+  border-left: 1px solid var(--line);
+}
+
+.hour__time {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.hour__icon {
+  width: 48px;
+  height: 48px;
+  margin: -0.25rem 0;
+}
+
+.hour__temp {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.hour__pop {
+  min-height: 1.2em;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--rain);
+}
+
+/* ============================================================
+   9. 5 GÜNLÜK PROQNOZ (ForecastList + ForecastDay)
+   ============================================================ */
+
+.days {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+/* Sütunlar: ad | ikon | yağıntı % | min | zolaq | max */
+.day {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1.3fr) 2.75rem 2.5rem 2.75rem minmax(4rem, 2fr) 2.75rem;
+  align-items: center;
+  column-gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.day__name {
+  display: grid;
+  min-width: 0;
+}
+
+.day__weekday {
+  font-weight: 600;
+}
+
+.day__description {
+  overflow: hidden;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.day__icon {
+  width: 44px;
+  height: 44px;
+}
+
+.day__pop {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--rain);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.day__min {
+  color: var(--muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.day__max {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Temperatur zolağı: boz yol + üstündə rəngli hissə */
+.day__bar {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+
+.day__fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--cold), var(--warm));
+}
+
+/* ============================================================
+   10. TARİXÇƏ (HistoryList)
+   ============================================================ */
+
+.history {
+  align-self: start;
+}
+
+.history__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.history__head .block__title {
+  margin-bottom: 0;
+}
+
+.history__clear {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.history__clear:hover {
+  color: var(--danger);
+}
+
+/* Tab-lar: seçilmişin altında xətt */
+.tabs {
+  display: flex;
+  gap: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs__button {
+  margin-bottom: -1px;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.tabs__button:hover {
+  color: var(--ink);
+}
+
+.tabs__button[aria-pressed="true"] {
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.history__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.history__city {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.history__city:hover .history__name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.history__name {
+  overflow: hidden;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.history__country,
+.history__count {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.history__count {
+  font-variant-numeric: tabular-nums;
+}
+
+.history__delete {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.history__delete:hover {
+  background: var(--paper-deep);
+  color: var(--danger);
+}
+
+.history__empty {
+  padding: 0.875rem 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.history__error {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--danger);
+}
+
+/* ============================================================
+   11. YÜKLƏNİR (Loader) və XƏTA (ErrorMessage)
+   ============================================================ */
+
+.loader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 4rem;
+  color: var(--sky-soft);
+}
+
+.loader--compact {
+  padding-block: 0;
+  font-size: 0.875rem;
+}
+
+.loader__spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--sky-line);
+  border-top-color: var(--sky-ink);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loader--compact .loader__spinner {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding-block: 3rem;
+}
+
+.error__text {
+  max-width: 36rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.error--compact {
+  padding-block: 0;
+}
+
+.error--compact .error__text {
+  font-size: 0.9375rem;
+}
+
+/* "Yenidən cəhd et" və 404-dəki link eyni görünür */
+.error__retry,
+.not-found__link {
+  display: inline-block;
+  padding: 0.625rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sky-ink);
+  color: var(--sky-from);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ============================================================
+   12. 404 SƏHİFƏSİ
+   ============================================================ */
+
+.not-found {
+  padding-block: 4rem 6rem;
+}
+
+.not-found__code {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(6rem, 20vw, 12rem);
+  line-height: 0.85;
+  letter-spacing: -0.07em;
+}
+
+.not-found__title {
+  margin-top: 1.5rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.not-found__text {
+  margin-block: 0.5rem 2rem;
+  color: var(--sky-soft);
+}
+
+/* ============================================================
+   13. KİÇİK EKRANLAR
+   ============================================================ */
+
+/* Planşet: tarixçə proqnozun altına keçir */
+@media (max-width: 900px) {
+  .ground__inner {
+    /* minmax(0, 1fr) — 1fr-dən fərqli olaraq sütun məzmuna görə genişlənmir,
+       ona görə saatlıq siyahı ekranı yana daşırmır, öz içində sürüşür */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75rem;
+  }
+}
+
+/* Telefon */
+@media (max-width: 600px) {
+  .header__inner {
+    padding-block: 1rem;
+  }
+
+  /* "Mənim yerim" yazısı gizlənir, yalnız ikon qalır */
+  .search__locate-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .search__input {
+    font-size: 1.125rem;
+  }
+
+  .now__body {
+    gap: 0.5rem 2rem;
+  }
+
+  .details {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 2rem;
+  }
+
+  /* Proqnoz sətrində sütunlar daralır */
+  .day {
+    grid-template-columns: minmax(5.5rem, 1.3fr) 2.25rem 2.25rem 2.25rem minmax(2.5rem, 1.5fr) 2.25rem;
+    column-gap: 0.5rem;
+  }
+
+  .day__icon {
+    width: 36px;
+    height: 36px;
+  }
+}
