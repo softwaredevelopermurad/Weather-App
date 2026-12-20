@@ -5,6 +5,9 @@
 // ------------------------------------------------------------
 //  /      → HomePage
 //  digər  → NotFoundPage (404)
+//
+//  Stillər Tailwind ilə komponentlərin içində yazılıb, ona görə App.css yoxdur.
+//  Tailwind-in özü main.jsx-də index.css ilə qoşulur.
 // ============================================================
 
 import { useEffect } from "react";
@@ -12,7 +15,6 @@ import { Routes, Route } from "react-router";
 import { useSelector } from "react-redux";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
-import "./App.css";
 
 function App() {
   const lang = useSelector((state) => state.settings.lang);
