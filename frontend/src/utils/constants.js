@@ -37,6 +37,13 @@ export const SEARCH_DEBOUNCE_MS = 350;
 // Autocomplete neçə hərfdən sonra işləsin (backend minimum 2 simvol istəyir)
 export const SEARCH_MIN_CHARS = 2;
 
+// Axtarış qutusu boş olanda təklif kimi neçə "son axtarış" göstərilsin
+export const RECENT_IN_SEARCH = 5;
+
+// Məlumat nə qədər köhnələndə avtomatik yenilənsin (10 dəqiqə).
+// Tab uzun müddət arxa planda qalıb geri qayıdanda köhnə hava göstərilməsin deyə.
+export const REFRESH_AFTER_MS = 10 * 60 * 1000;
+
 // localStorage açarları (brauzerdə yadda saxlanan ayarlar)
 export const STORAGE_KEYS = {
   settings: "weather:settings", // { units, lang }

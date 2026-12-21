@@ -5,6 +5,7 @@
 // ------------------------------------------------------------
 //  fetchWeather(query)  → GET /api/weather (query: { city } və ya { lat, lon })
 //  refetchWeather()     → son sorğunu yeni vahid/dil ilə təkrarlayır
+//  clearError()         → ekrandakı xəta mesajını bağlayır ("×" düyməsi)
 //
 //  state.data backend-in cavabıdır:
 //    { location, current, daily (5 gün), hourly (24 saat), units }
@@ -51,7 +52,14 @@ export const fetchWeather = createAsyncThunk(
       // Ona görə tarixçəni dərhal yox, bir az sonra yeniləyirik ki, yeni şəhər görünsün.
       setTimeout(() => dispatch(fetchHistory()), 700);
 
-      return { data: body.data, cached: Boolean(body.meta?.cached), query };
+      return {
+        data: body.data,
+        cached: Boolean(body.meta?.cached),
+        query,
+        // Nə vaxt gətirildi — avtomatik yeniləmə üçün (useAutoRefresh).
+        // Vaxtı reducer-də yox, burada götürürük: reducer "təmiz" funksiya olmalıdır.
+        fetchedAt: Date.now(),
+      };
     } catch (err) {
       return rejectWithValue(err);
     }
@@ -74,13 +82,19 @@ const initialState = {
   status: "idle", // "idle" | "loading" | "succeeded" | "failed"
   error: null, // { status, code, message, details }
   cached: false, // cavab backend-in cache-indən gəlibmi
+  updatedAt: null, // ekrandakı məlumat nə vaxt gətirilib (ms, Date.now())
   currentRequestId: null,
 };
 
 const weatherSlice = createSlice({
   name: "weather",
   initialState,
-  reducers: {},
+  reducers: {
+    // İstifadəçi xəta mesajını "×" ilə bağlayanda
+    clearError(state) {
+      state.error = null;
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(fetchWeather.pending, (state, action) => {
@@ -97,6 +111,7 @@ const weatherSlice = createSlice({
         state.data = action.payload.data;
         state.query = action.payload.query;
         state.cached = action.payload.cached;
+        state.updatedAt = action.payload.fetchedAt;
       })
       .addCase(fetchWeather.rejected, (state, action) => {
         if (action.meta.requestId !== state.currentRequestId) return;
@@ -110,4 +125,5 @@ const weatherSlice = createSlice({
   },
 });
 
+export const { clearError } = weatherSlice.actions;
 export default weatherSlice.reducer;

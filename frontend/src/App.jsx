@@ -6,7 +6,8 @@
 //  /      → HomePage
 //  digər  → NotFoundPage (404)
 //
-//  Stillər Tailwind ilə komponentlərin içində yazılıb, ona görə App.css yoxdur.
+//  Stillər Tailwind ilə komponentlərin içində yazılıb, ona görə App.css import edilmir
+//  (App.css köhnə BEM versiyasıdır, layihədə saxlanılıb, amma istifadə olunmur).
 //  Tailwind-in özü main.jsx-də index.css ilə qoşulur.
 // ============================================================
 

@@ -49,23 +49,78 @@ export function toWeatherQuery(place) {
  * 5 günlük proqnozda temperatur zolağı üçün.
  * Bütün günlərin ən aşağı və ən yüksək temperaturunu tapır ki,
  * hər günün zolağı eyni şkalada çəkilsin.
+ *
+ * extra — (istəyə bağlı) şkalaya daxil edilməli əlavə dəyər, məs. hazırkı temperatur.
+ * Hazırkı temperatur bu günün proqnozundan kənara çıxa bilər, onda nöqtə zolaqdan
+ * kənara düşməsin deyə şkalanı genişləndiririk.
  */
-export function getTempRange(days = []) {
+export function getTempRange(days = [], extra) {
   if (!days.length) return { min: 0, max: 0 };
+  const mins = days.map((d) => d.tempMin);
+  const maxs = days.map((d) => d.tempMax);
+  if (extra != null) {
+    mins.push(extra);
+    maxs.push(extra);
+  }
   return {
-    min: Math.min(...days.map((d) => d.tempMin)),
-    max: Math.max(...days.map((d) => d.tempMax)),
+    min: Math.min(...mins),
+    max: Math.max(...maxs),
   };
 }
 
 /**
  * Bir günün zolağının yerini faizlə hesablayır.
- * Nəticə: { left: "20%", width: "45%" } — birbaşa style-a yazılır.
+ * Nəticə: { left: "20%", width: "45%", backgroundSize, backgroundPosition } — birbaşa style-a yazılır.
+ *
+ * Rəng keçidi (soyuq → isti) bütün şkalaya uzadılır, zolaq isə onun yalnız öz hissəsini
+ * göstərir. Beləliklə rəng temperaturu bildirir: soyuq gün mavi, isti gün narıncı görünür
+ * (hər zolaq ayrıca mavi → narıncı olmur).
  */
 export function getBarPosition(day, range) {
   const span = range.max - range.min || 1; // 0-a bölmə olmasın deyə
-  const left = ((day.tempMin - range.min) / span) * 100;
-  const width = ((day.tempMax - day.tempMin) / span) * 100;
   // Çox qısa zolaq görünməz olmasın deyə minimum 4%
-  return { left: `${left}%`, width: `${Math.max(width, 4)}%` };
+  const width = Math.max(((day.tempMax - day.tempMin) / span) * 100, 4);
+  // Minimum en zolağı şkaladan kənara çıxarmasın
+  const left = Math.min(((day.tempMin - range.min) / span) * 100, 100 - width);
+
+  // Gradient-in eni bütün şkala qədərdir (zolağın eninə nisbətən)
+  const backgroundSize = `${(100 / width) * 100}% 100%`;
+  // background-position faizi: ofset / (şəkil eni − zolaq eni)
+  const backgroundPosition = width >= 100 ? "0 0" : `${(left / (100 - width)) * 100}% 0`;
+
+  return { left: `${left}%`, width: `${width}%`, backgroundSize, backgroundPosition };
+}
+
+/**
+ * Şkalada bir nöqtənin yeri (məs. bu günün zolağında "indi" nöqtəsi).
+ * Nəticə: { left: "37%" }
+ */
+export function getMarkerPosition(value, range) {
+  const span = range.max - range.min || 1;
+  const percent = ((value - range.min) / span) * 100;
+  return { left: `${Math.min(100, Math.max(0, percent))}%` };
+}
+
+/**
+ * Autocomplete-də yazılan hissəni seçmək üçün adı 3 hissəyə bölür:
+ *   splitMatch("Bakı", "ba") → { before: "", match: "Ba", after: "kı" }
+ * Uyğunluq yoxdursa null qaytarır.
+ *
+ * Bəzi hərflər kiçildiləndə uzunluğu dəyişir (məs. "İ" → "i̇"). Belə halda
+ * indekslər sürüşər, ona görə seçməkdən imtina edirik (null).
+ */
+export function splitMatch(text = "", query = "") {
+  const q = query.trim();
+  if (!q) return null;
+  const lowerText = text.toLocaleLowerCase();
+  const lowerQuery = q.toLocaleLowerCase();
+  if (lowerText.length !== text.length || lowerQuery.length !== q.length) return null;
+
+  const index = lowerText.indexOf(lowerQuery);
+  if (index === -1) return null;
+  return {
+    before: text.slice(0, index),
+    match: text.slice(index, index + q.length),
+    after: text.slice(index + q.length),
+  };
 }

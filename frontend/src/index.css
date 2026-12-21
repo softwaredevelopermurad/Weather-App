@@ -7,12 +7,13 @@
    (className="text-ink font-semibold ..."). Bu faylda yalnız:
      1) Şriftlər və Tailwind-in özü
      2) @theme — layihənin rəngləri və şriftləri (Tailwind bunlardan sinif yaradır)
-     3) Bir neçə ümumi (base) stil
+     3) @property — səma rənglərinin yumşaq keçidi
+     4) Bir neçə ümumi (base) stil və kiçik köməkçi siniflər
    ============================================================ */
 
 /* Google Fonts — Azərbaycan (ə, ğ, ı) və kiril (rus) hərflərini dəstəkləyir.
    Tailwind qaydası: şrift @import-u "tailwindcss"-dən ƏVVƏL yazılmalıdır. */
-@import url("https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@300;400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@300;400;500&display=swap");
 
 @import "tailwindcss";
 
@@ -34,6 +35,7 @@
   --color-line: #d3dce7; /* nazik xətlər */
 
   --color-cold: #4c9be8; /* temperatur zolağının soyuq ucu */
+  --color-mild: #a3cf6e; /* temperatur zolağının ortası (mavi ilə narıncı arasında boz "palçıq" rəng çıxmasın deyə) */
   --color-warm: #f5a524; /* temperatur zolağının isti ucu */
   --color-rain: #2f6fb3; /* yağıntı ehtimalı */
   --color-danger: #b42318; /* xəta */
@@ -51,11 +53,86 @@
 }
 
 /* ============================================================
+   SƏMA RƏNGLƏRİNİN YUMŞAQ KEÇİDİ
+   ------------------------------------------------------------
+   Adi CSS dəyişəni "mətn"dir — brauzer onu animasiya edə bilmir, rəng birdən dəyişir.
+   @property ilə dəyişənin RƏNG olduğunu bildiririk, onda transition işləyir:
+   Bakıdan (açıq səma) Londona (yağış) keçəndə səma yavaş-yavaş tündləşir.
+   ============================================================ */
+@property --color-weather-top {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1a5bbf;
+}
+@property --color-weather-bottom {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2c74d6;
+}
+@property --color-weather-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+@property --color-weather-soft {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgb(255 255 255 / 0.8);
+}
+@property --color-weather-line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgb(255 255 255 / 0.3);
+}
+@property --color-weather-field {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgb(255 255 255 / 0.12);
+}
+
+.sky-transition {
+  transition-property:
+    --color-weather-top, --color-weather-bottom, --color-weather-ink,
+    --color-weather-soft, --color-weather-line, --color-weather-field;
+  transition-duration: 700ms;
+  transition-timing-function: ease;
+}
+
+/* İstifadəçi sistemdə animasiyanı söndürübsə — keçid olmadan */
+@media (prefers-reduced-motion: reduce) {
+  .sky-transition {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   KÖMƏKÇİ SİNİFLƏR
+   ============================================================ */
+
+/* Nazik, solğun sürüşdürmə zolağı (saatlıq proqnoz) */
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+/* ============================================================
    Ümumi stillər. @layer base — Tailwind sinifləri bunları asanlıqla üstələyə bilsin.
    ============================================================ */
 @layer base {
+  html {
+    /* Formalar və sürüşdürmə zolaqları açıq rəngdə çəkilsin */
+    color-scheme: light;
+    /* Telefonu çevirəndə brauzer şrifti özbaşına böyütməsin */
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     @apply min-h-screen bg-paper font-body text-ink antialiased;
+  }
+
+  /* Seçilmiş (mouse ilə qeyd olunmuş) mətnin rəngi — layihənin rəngləri ilə */
+  ::selection {
+    background-color: rgb(76 155 232 / 0.3);
   }
 
   /* Klaviatura ilə gəzəndə fokus həmişə görünsün */
@@ -67,5 +144,11 @@
   /* Tailwind düymələrə default olaraq "pointer" kursoru vermir */
   button:not(:disabled) {
     cursor: pointer;
+  }
+
+  /* Telefonda düyməyə toxunanda boz "flash" olmasın */
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
   }
 }

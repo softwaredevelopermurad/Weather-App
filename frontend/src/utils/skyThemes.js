@@ -11,6 +11,9 @@
 //    2) getSkyStyle() həmin dəyişənlərin YENİ dəyərlərini qaytarır.
 //    3) HomePage onları style={...} ilə ən üst elementə yazır →
 //       içindəki bütün "weather" sinifləri avtomatik yeni rəngləri götürür.
+//    4) index.css-də bu dəyişənlər @property ilə "rəng" kimi qeydiyyatdan keçib,
+//       ona görə tema dəyişəndə rənglər birdən yox, yumşaq keçidlə dəyişir
+//       (.sky-transition sinfi).
 // ============================================================
 
 // Tünd fonlar üçün ağ mətn
@@ -77,4 +80,12 @@ export function getSkyStyle(themeName) {
     "--color-weather-line": theme.line,
     "--color-weather-field": theme.field,
   };
+}
+
+/**
+ * Telefon brauzerinin yuxarı panelinin rəngi (<meta name="theme-color">).
+ * Səmanın yuxarı rəngi ilə eyni olur — panel ilə səhifə bir bütöv görünür.
+ */
+export function getSkyColor(themeName) {
+  return (SKY_THEMES[themeName] || SKY_THEMES["clear-day"]).top;
 }

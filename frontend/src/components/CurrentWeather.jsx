@@ -4,14 +4,17 @@
 //  HAZIRKI HAVA: şəhər, yerli saat, böyük temperatur, hava vəziyyəti
 // ------------------------------------------------------------
 //  Props:
-//    data  — backend cavabı: { location, current, units, ... }
-//    today — 5 günlük proqnozdan bu günün xülasəsi (ən yüksək / ən aşağı üçün)
+//    data       — backend cavabı: { location, current, units, ... }
+//    today      — 5 günlük proqnozdan bu günün xülasəsi (ən yüksək / ən aşağı üçün)
+//    onRefresh  — verilsə, yerli saatın yanında "Yenilə" düyməsi görünür
+//    refreshing — yenilənir? (düymənin ikonu fırlanır, düymə bağlanır)
 // ============================================================
 
 import useTranslation from "../hooks/useTranslation";
 import { formatTemp } from "../utils/formatters";
+import { RefreshIcon } from "./Icons";
 
-export default function CurrentWeather({ data, today }) {
+export default function CurrentWeather({ data, today, onRefresh, refreshing = false }) {
   const t = useTranslation();
   const { location, current, units } = data;
   const tempLabel = units.temperature; // "°C" / "°F" / "K"
@@ -36,9 +39,25 @@ export default function CurrentWeather({ data, today }) {
         {region && <span className="text-weather-soft">{region}</span>}
       </div>
 
-      <p className="mt-1 text-[0.9375rem] text-weather-soft tabular-nums">
-        {current.localTime} {t("localTime")}
-      </p>
+      <div className="mt-1 flex items-center gap-1.5">
+        <p className="text-[0.9375rem] text-weather-soft tabular-nums">
+          {current.localTime} {t("localTime")}
+        </p>
+
+        {/* Məlumatı əl ilə yeniləmək. -my-1 — düymə sətrin hündürlüyünü artırmasın */}
+        {onRefresh && (
+          <button
+            type="button"
+            onClick={onRefresh}
+            disabled={refreshing}
+            aria-label={t("refresh")}
+            title={t("refresh")}
+            className="-my-1 inline-grid size-8 place-items-center rounded-full text-weather-soft hover:bg-weather-field hover:text-weather-ink disabled:opacity-70"
+          >
+            <RefreshIcon className={`size-4 ${refreshing ? "motion-safe:animate-spin" : ""}`} />
+          </button>
+        )}
+      </div>
 
       <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-2 sm:gap-x-12 sm:gap-y-4">
         {/* Səhifənin əsas elementi — nəhəng temperatur rəqəmi */}
@@ -62,7 +81,10 @@ export default function CurrentWeather({ data, today }) {
               height="96"
             />
           )}
-          <p className="text-[1.375rem] font-medium">{current.condition.description}</p>
+          {/* first-letter:uppercase — backend "yüngül yağış" göndərsə də, "Yüngül yağış" görünür */}
+          <p className="text-[1.375rem] font-medium first-letter:uppercase">
+            {current.condition.description}
+          </p>
           <p className="text-weather-soft">
             {t("feelsLike")} {formatTemp(current.feelsLike, tempLabel)}
           </p>

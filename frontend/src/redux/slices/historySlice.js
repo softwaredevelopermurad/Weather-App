@@ -93,6 +93,7 @@ const historySlice = createSlice({
         const id = action.payload;
         state.recent = state.recent.filter((item) => item._id !== id);
         state.popular = state.popular.filter((item) => item._id !== id);
+        state.error = null;
       })
       .addCase(removeSearch.rejected, (state, action) => {
         state.error = action.payload;

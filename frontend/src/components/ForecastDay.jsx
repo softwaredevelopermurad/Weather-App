@@ -3,19 +3,20 @@
 // ============================================================
 //  PROQNOZDA BİR GÜN (bir sətir)
 // ------------------------------------------------------------
-//  | Bazar ertəsi   | ikon | 40% | 12° | ━━━━━━━ | 21° |
+//  | Bazar ertəsi   | ikon | 40% | 12° | ━━━━●━━ | 21° |
 //  | Yüngül yağış   |      |     |     |         |     |
 //
 //  Props:
-//    day       — data.daily-dən bir element
-//    range     — { min, max } — bütün günlərin şkalası (zolaq üçün)
-//    tempLabel — "°C" / "°F" / "K"
+//    day         — data.daily-dən bir element
+//    range       — { min, max } — bütün günlərin şkalası (zolaq üçün)
+//    tempLabel   — "°C" / "°F" / "K"
+//    currentTemp — (yalnız bu gün üçün) hazırkı temperatur → zolaqda "indi" nöqtəsi
 // ============================================================
 
 import useTranslation from "../hooks/useTranslation";
-import { formatTemp, getBarPosition } from "../utils/formatters";
+import { formatTemp, getBarPosition, getMarkerPosition } from "../utils/formatters";
 
-export default function ForecastDay({ day, range, tempLabel }) {
+export default function ForecastDay({ day, range, tempLabel, currentTemp = null }) {
   const t = useTranslation();
 
   return (
@@ -25,19 +26,28 @@ export default function ForecastDay({ day, range, tempLabel }) {
       <div className="grid min-w-0">
         {/* Bu gündürsə "Bu gün", deyilsə backend-in verdiyi gün adı */}
         <span className="font-semibold">{day.isToday ? t("today") : day.dayName}</span>
-        {/* truncate — sığmayan mətn "..." ilə kəsilir */}
-        <span className="truncate text-[0.8125rem] text-muted">
+        {/* truncate — sığmayan mətn "..." ilə kəsilir. title — tam mətni siçanla göstərir */}
+        <span
+          className="truncate text-[0.8125rem] text-muted first-letter:uppercase"
+          title={day.condition.description}
+        >
           {day.condition.description}
         </span>
       </div>
 
-      <img
-        className="size-9 sm:size-11"
-        src={day.condition.iconUrl}
-        alt={day.condition.description}
-        width="44"
-        height="44"
-      />
+      {/* İkon yoxdursa da boş yer saxlayırıq ki, sütunlar sürüşməsin */}
+      {day.condition.iconUrl ? (
+        <img
+          className="size-9 sm:size-11"
+          src={day.condition.iconUrl}
+          alt={day.condition.description}
+          width="44"
+          height="44"
+          loading="lazy"
+        />
+      ) : (
+        <span aria-hidden="true" />
+      )}
 
       {/* 10%-dən az ehtimalı göstərmirik — əhəmiyyətsizdir və siyahını qarışdırır */}
       <span
@@ -52,12 +62,20 @@ export default function ForecastDay({ day, range, tempLabel }) {
       </span>
 
       {/* Zolaq yalnız vizualdır, rəqəmlər onsuz da yanında yazılıb.
-          Rəngli hissənin yeri və eni style ilə verilir (getBarPosition hesablayır). */}
+          Rəngli hissənin yeri və eni style ilə verilir (getBarPosition hesablayır).
+          Bu gün üçün üstündə ağ nöqtə — hazırkı temperatur günün harasındadır. */}
       <span className="relative h-1.5 rounded-full bg-line" aria-hidden="true">
         <span
-          className="absolute inset-y-0 rounded-full bg-linear-to-r from-cold to-warm"
+          className="absolute inset-y-0 rounded-full bg-linear-to-r from-cold via-mild to-warm"
           style={getBarPosition(day, range)}
         />
+        {currentTemp != null && (
+          <span
+            className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white ring-2 ring-ink"
+            style={getMarkerPosition(currentTemp, range)}
+            title={`${t("now")}: ${formatTemp(currentTemp, tempLabel)}`}
+          />
+        )}
       </span>
 
       <span className="font-semibold tabular-nums">{formatTemp(day.tempMax, tempLabel)}</span>
