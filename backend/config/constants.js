@@ -30,7 +30,6 @@
 //    yalnız lazım olan sahələri ayrıca dəyişən kimi götürür.
 // ============================================================
 
-
 // ---------------- 1) Ölçü vahidləri ----------------
 
 // Temperatur vahidləri. OpenWeatherMap "units" parametri üçün yalnız bu 3 dəyəri qəbul edir.
@@ -46,7 +45,6 @@
 // bizdə default "metric" olmasının səbəbi budur.
 const SUPPORTED_UNITS = ["metric", "imperial", "standard"];
 
-
 // ---------------- 2) Dillər ----------------
 
 // İcazə verilən dillər (?lang=az).
@@ -61,7 +59,6 @@ const SUPPORTED_UNITS = ["metric", "imperial", "standard"];
 //   1) bu massivə dil kodunu əlavə edin, məs. "de"
 //   2) DAY_NAMES-ə yazın:  de: ["Sonntag", "Montag", ...]
 const SUPPORTED_LANGS = ["az", "en", "ru", "tr"];
-
 
 // ---------------- 3) Vahid işarələri ----------------
 
@@ -80,7 +77,6 @@ const UNIT_LABELS = {
   imperial: { temperature: "°F", windSpeed: "mph" },
   standard: { temperature: "K", windSpeed: "m/s" },
 };
-
 
 // ---------------- 4) Həftənin günləri ----------------
 
@@ -138,7 +134,6 @@ const DAY_NAMES = {
   ],
 };
 
-
 // ---------------- 5) Külək istiqaməti ----------------
 
 // Külək istiqamətləri: 360° dairə 8 bərabər hissəyə bölünür (hər biri 45°).
@@ -156,7 +151,6 @@ const DAY_NAMES = {
 // Qeyd: "külək N" — külək ŞİMALDAN əsir deməkdir (meteorologiyada belə qəbul olunub).
 const WIND_DIRECTIONS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
 
-
 // ---------------- 6) Proqnoz sayları ----------------
 
 // Günlük proqnozda neçə gün qaytarılsın (bu gün də daxil olmaqla).
@@ -168,7 +162,6 @@ const FORECAST_DAYS = 5;
 // (OpenWeatherMap pulsuz planda proqnozu 3 saatlıq addımlarla verir.)
 // İstifadə təxminən: list.slice(0, HOURLY_ITEMS) → siyahının ilk 8 elementi
 const HOURLY_ITEMS = 8;
-
 
 // ---------------- Export ----------------
 
