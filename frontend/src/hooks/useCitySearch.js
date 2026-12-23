@@ -27,7 +27,11 @@ export default function useCitySearch(text, lang) {
   const key = `${debounced}|${lang}`;
 
   // Son gələn cavab: { key, results, error }
-  const [response, setResponse] = useState({ key: "", results: [], error: null });
+  const [response, setResponse] = useState({
+    key: "",
+    results: [],
+    error: null,
+  });
 
   useEffect(() => {
     if (!active) return;

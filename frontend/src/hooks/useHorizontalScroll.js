@@ -34,7 +34,9 @@ export default function useHorizontalScroll(contentKey) {
       const back = node.scrollLeft > 4;
       const forward = node.scrollLeft < max - 4;
       setEdges((prev) =>
-        prev.back === back && prev.forward === forward ? prev : { back, forward },
+        prev.back === back && prev.forward === forward
+          ? prev
+          : { back, forward },
       );
     }
 
@@ -54,7 +56,9 @@ export default function useHorizontalScroll(contentKey) {
     (direction) => {
       if (!node) return;
       // İstifadəçi animasiyanı söndürübsə — birdən keçirik
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduce = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       node.scrollBy({
         left: direction * node.clientWidth * 0.8,
         behavior: reduce ? "auto" : "smooth",

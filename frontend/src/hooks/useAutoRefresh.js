@@ -18,7 +18,12 @@ import { useEffect, useRef } from "react";
 
 const CHECK_EVERY_MS = 60 * 1000;
 
-export default function useAutoRefresh({ updatedAt, maxAge, onStale, onOnline }) {
+export default function useAutoRefresh({
+  updatedAt,
+  maxAge,
+  onStale,
+  onOnline,
+}) {
   const latest = useRef({ updatedAt, maxAge, onStale, onOnline });
 
   // Hər render-dən sonra ən son dəyərləri yadda saxlayırıq

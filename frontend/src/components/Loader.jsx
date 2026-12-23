@@ -21,9 +21,8 @@ export default function Loader({ compact = false }) {
           motion-safe: — istifadəçi sistemdə animasiyanı söndürübsə, fırlanmır */}
       <span
         aria-hidden="true"
-        className={`rounded-full border-2 border-weather-line border-t-weather-ink motion-safe:animate-spin ${
-          compact ? "size-3.5" : "size-5"
-        }`}
+        className={`rounded-full border-2 border-weather-line border-t-weather-ink motion-safe:animate-spin ${compact ? "size-3.5" : "size-5"
+          }`}
       />
       <span>{t("loading")}</span>
     </div>
