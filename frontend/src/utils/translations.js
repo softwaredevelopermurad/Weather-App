@@ -20,9 +20,12 @@ export const translations = {
     appTitle: "Hava",
     loading: "Yüklənir…",
     retry: "Yenidən cəhd et",
-    networkError: "Serverə qoşulmaq olmadı. İnterneti yoxlayıb yenidən cəhd edin.",
-    rateLimited: "Qısa müddətdə çox sorğu göndərildi. Bir dəqiqə gözləyib yenidən cəhd edin.",
-    serverError: "Hava xidməti hazırda cavab vermir. Bir azdan yenidən cəhd edin.",
+    networkError:
+      "Serverə qoşulmaq olmadı. İnterneti yoxlayıb yenidən cəhd edin.",
+    rateLimited:
+      "Qısa müddətdə çox sorğu göndərildi. Bir dəqiqə gözləyib yenidən cəhd edin.",
+    serverError:
+      "Hava xidməti hazırda cavab vermir. Bir azdan yenidən cəhd edin.",
     skipToContent: "Əsas məzmuna keç",
     dismiss: "Bağla",
     cancel: "Ləğv et",
@@ -41,9 +44,11 @@ export const translations = {
     clearSearch: "Axtarışı təmizlə",
     searchShortcut: "Axtarışa keçmək üçün “/” düyməsini basın",
     noResults: "Belə şəhər tapılmadı",
-    cityNotFoundHint: "Yazılışı yoxlayın və ya ölkə kodunu əlavə edin, məsələn: Paris,FR",
+    cityNotFoundHint:
+      "Yazılışı yoxlayın və ya ölkə kodunu əlavə edin, məsələn: Paris,FR",
     geoUnsupported: "Brauzeriniz yer təyinini dəstəkləmir",
-    geoDenied: "Yerinizi təyin etmək olmadı. Brauzerdə icazə verin və ya şəhəri yazın.",
+    geoDenied:
+      "Yerinizi təyin etmək olmadı. Brauzerdə icazə verin və ya şəhəri yazın.",
 
     // Hazırkı hava
     localTime: "yerli vaxtla",
@@ -89,9 +94,12 @@ export const translations = {
     appTitle: "Weather",
     loading: "Loading…",
     retry: "Try again",
-    networkError: "Couldn't connect to the server. Check your connection and try again.",
-    rateLimited: "Too many requests in a short time. Wait a minute and try again.",
-    serverError: "The weather service isn't responding right now. Try again in a moment.",
+    networkError:
+      "Couldn't connect to the server. Check your connection and try again.",
+    rateLimited:
+      "Too many requests in a short time. Wait a minute and try again.",
+    serverError:
+      "The weather service isn't responding right now. Try again in a moment.",
     skipToContent: "Skip to main content",
     dismiss: "Dismiss",
     cancel: "Cancel",
@@ -108,9 +116,11 @@ export const translations = {
     clearSearch: "Clear search",
     searchShortcut: "Press “/” to jump to search",
     noResults: "No city found",
-    cityNotFoundHint: "Check the spelling or add a country code, for example: Paris,FR",
+    cityNotFoundHint:
+      "Check the spelling or add a country code, for example: Paris,FR",
     geoUnsupported: "Your browser doesn't support geolocation",
-    geoDenied: "Couldn't get your location. Allow access in the browser or type a city.",
+    geoDenied:
+      "Couldn't get your location. Allow access in the browser or type a city.",
 
     localTime: "local time",
     feelsLike: "Feels like",
@@ -151,8 +161,10 @@ export const translations = {
     appTitle: "Погода",
     loading: "Загрузка…",
     retry: "Повторить",
-    networkError: "Не удалось подключиться к серверу. Проверьте интернет и попробуйте снова.",
-    rateLimited: "Слишком много запросов за короткое время. Подождите минуту и попробуйте снова.",
+    networkError:
+      "Не удалось подключиться к серверу. Проверьте интернет и попробуйте снова.",
+    rateLimited:
+      "Слишком много запросов за короткое время. Подождите минуту и попробуйте снова.",
     serverError: "Сервис погоды сейчас не отвечает. Попробуйте чуть позже.",
     skipToContent: "Перейти к основному содержанию",
     dismiss: "Закрыть",
@@ -170,9 +182,11 @@ export const translations = {
     clearSearch: "Очистить поиск",
     searchShortcut: "Нажмите «/», чтобы перейти к поиску",
     noResults: "Город не найден",
-    cityNotFoundHint: "Проверьте написание или добавьте код страны, например: Paris,FR",
+    cityNotFoundHint:
+      "Проверьте написание или добавьте код страны, например: Paris,FR",
     geoUnsupported: "Ваш браузер не поддерживает геолокацию",
-    geoDenied: "Не удалось определить местоположение. Разрешите доступ в браузере или введите город.",
+    geoDenied:
+      "Не удалось определить местоположение. Разрешите доступ в браузере или введите город.",
 
     localTime: "местное время",
     feelsLike: "Ощущается как",
@@ -213,9 +227,12 @@ export const translations = {
     appTitle: "Hava Durumu",
     loading: "Yükleniyor…",
     retry: "Tekrar dene",
-    networkError: "Sunucuya bağlanılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.",
-    rateLimited: "Kısa sürede çok fazla istek gönderildi. Bir dakika bekleyip tekrar deneyin.",
-    serverError: "Hava durumu servisi şu anda yanıt vermiyor. Birazdan tekrar deneyin.",
+    networkError:
+      "Sunucuya bağlanılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.",
+    rateLimited:
+      "Kısa sürede çok fazla istek gönderildi. Bir dakika bekleyip tekrar deneyin.",
+    serverError:
+      "Hava durumu servisi şu anda yanıt vermiyor. Birazdan tekrar deneyin.",
     skipToContent: "Ana içeriğe geç",
     dismiss: "Kapat",
     cancel: "İptal",
@@ -232,9 +249,11 @@ export const translations = {
     clearSearch: "Aramayı temizle",
     searchShortcut: "Aramaya geçmek için “/” tuşuna basın",
     noResults: "Şehir bulunamadı",
-    cityNotFoundHint: "Yazımı kontrol edin veya ülke kodunu ekleyin, örneğin: Paris,FR",
+    cityNotFoundHint:
+      "Yazımı kontrol edin veya ülke kodunu ekleyin, örneğin: Paris,FR",
     geoUnsupported: "Tarayıcınız konum belirlemeyi desteklemiyor",
-    geoDenied: "Konumunuz alınamadı. Tarayıcıda izin verin veya şehir adını yazın.",
+    geoDenied:
+      "Konumunuz alınamadı. Tarayıcıda izin verin veya şehir adını yazın.",
 
     localTime: "yerel saat",
     feelsLike: "Hissedilen",

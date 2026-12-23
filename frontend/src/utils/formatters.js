@@ -86,9 +86,15 @@ export function getBarPosition(day, range) {
   // Gradient-in eni bütün şkala qədərdir (zolağın eninə nisbətən)
   const backgroundSize = `${(100 / width) * 100}% 100%`;
   // background-position faizi: ofset / (şəkil eni − zolaq eni)
-  const backgroundPosition = width >= 100 ? "0 0" : `${(left / (100 - width)) * 100}% 0`;
+  const backgroundPosition =
+    width >= 100 ? "0 0" : `${(left / (100 - width)) * 100}% 0`;
 
-  return { left: `${left}%`, width: `${width}%`, backgroundSize, backgroundPosition };
+  return {
+    left: `${left}%`,
+    width: `${width}%`,
+    backgroundSize,
+    backgroundPosition,
+  };
 }
 
 /**
@@ -114,7 +120,8 @@ export function splitMatch(text = "", query = "") {
   if (!q) return null;
   const lowerText = text.toLocaleLowerCase();
   const lowerQuery = q.toLocaleLowerCase();
-  if (lowerText.length !== text.length || lowerQuery.length !== q.length) return null;
+  if (lowerText.length !== text.length || lowerQuery.length !== q.length)
+    return null;
 
   const index = lowerText.indexOf(lowerQuery);
   if (index === -1) return null;
